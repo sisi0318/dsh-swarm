@@ -25,8 +25,8 @@ export function validateWorkerBaseName(name: string): void {
       `Invalid worker name "${name}": must be 1..24 chars of lowercase [a-z0-9_-] starting with a letter or digit.`,
     );
   }
-  if (name === 'all' || name === 'coordinator' || name.startsWith('coordinator-')) {
-    throw new Error(`Worker name "${name}" is reserved ("all", "coordinator", and "coordinator-*" cannot be used).`);
+  if (name === 'all' || name === 'coordinator' || name.startsWith('coordinator-') || name === 'lead') {
+    throw new Error(`Worker name "${name}" is reserved ("all", "coordinator", "coordinator-*", and "lead" cannot be used).`);
   }
 }
 
@@ -69,6 +69,8 @@ export function parsePostMetadata(text: string): ParsedPostMetadata {
       }
     } else if (raw === 'all') {
       broadcastAll = true;
+    } else if (raw === 'lead') {
+      mentionsSet.add('coordinator');
     } else {
       mentionsSet.add(raw);
     }

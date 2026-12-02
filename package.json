@@ -1,6 +1,6 @@
 {
   "name": "dsh-swarm",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "Multi-agent Swarm plugin bundle for DeepSeek Harness (dsh): shared message board, @mention wakeups, channels, isolated git workspaces, fork, stall monitor, narrator overview, and Web UI.",
   "type": "module",
   "main": "lib/index.js",

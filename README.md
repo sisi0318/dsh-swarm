@@ -35,9 +35,9 @@
 pnpm run pack:bundle
 
 # Load into your dsh profiles
-dsh plugin --profile web add ./dsh-swarm-0.4.4.tgz
-dsh plugin --profile desktop add ./dsh-swarm-0.4.4.tgz
-dsh plugin --profile headless add ./dsh-swarm-0.4.4.tgz
+dsh plugin --profile web add ./dsh-swarm-0.4.5.tgz
+dsh plugin --profile desktop add ./dsh-swarm-0.4.5.tgz
+dsh plugin --profile headless add ./dsh-swarm-0.4.5.tgz
 
 # Or install directly from GitHub
 dsh plugin --profile desktop add github:sisi0318/dsh-swarm

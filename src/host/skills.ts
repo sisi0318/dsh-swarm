@@ -64,6 +64,7 @@ Technical work goes to the swarm. Investigations, code edits, builds/tests, revi
   - \`stopped\`: persisted session not currently loaded; any \`@mention\` automatically cold-resumes and wakes it.
   - \`killed\`: permanently retired; killed names cannot be reused.
 - **Addressing rules**:
+  - Your own board roster name is \`@coordinator\` (\`@lead\` is automatically aliased to \`@coordinator\`).
   - \`@name\` wakes that worker (or all \`<name>-1..k\` copies if \`<name>\` is a group prefix).
   - \`@all\` wakes everyone — reserve for swarm-wide interfaces or rules.
   - \`@#channel\` wakes every subscriber of \`#channel\` (refused for \`#main\`).

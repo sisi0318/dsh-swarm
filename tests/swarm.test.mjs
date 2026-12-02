@@ -23,10 +23,15 @@ test('SwarmBoard parses @mentions, @#channels, @all, [done], [stall], and refuse
   assert.equal(meta.isStall, false);
   assert.deepEqual(meta.screenshot, { path: '/tmp/a.png', caption: 'Updated layout' });
 
+  const leadAlias = parsePostMetadata('@lead @coordinator [done] Verified.');
+  assert.deepEqual(leadAlias.mentions, ['coordinator']);
+  assert.equal(leadAlias.isDone, true);
+
   const board = new SwarmBoard();
   assert.throws(() => board.post('coordinator', 'Hello @#main wake up!'), /@#main/);
 
   assert.throws(() => validateWorkerBaseName('coordinator'), /reserved/);
+  assert.throws(() => validateWorkerBaseName('lead'), /reserved/);
   assert.throws(() => validateWorkerBaseName('all'), /reserved/);
   assert.throws(() => validateWorkerBaseName('BadUpper'), /Invalid worker name/);
   validateWorkerBaseName('parser-1');
