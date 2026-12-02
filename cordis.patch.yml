@@ -1,0 +1,6 @@
+# dsh-swarm bundle patch: mounts the Swarm host runtime, tools, skills,
+# session projection, RPC endpoints, and (in dsh web) the browser UI half.
+
+- insert:
+    - id: swarm
+      name: dsh-swarm
